@@ -1,0 +1,127 @@
+:root {
+  --bg: #f8f6f0;
+  --surface: #ffffff;
+  --text: #141923;
+  --muted: #586174;
+  --line: rgba(20, 25, 35, 0.1);
+  --accent: #1f4b99;
+  --accent-strong: #173a78;
+  --gold: #a67c2e;
+  --radius: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #10141c;
+    --surface: #181e29;
+    --text: #f3f5f8;
+    --muted: #a2adbf;
+    --line: rgba(255, 255, 255, 0.1);
+    --accent: #6ea0ff;
+    --accent-strong: #8db5ff;
+    --gold: #d6ad58;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); }
+h1, h2, h3 {
+  font-family: "New York", Georgia, "Times New Roman", serif;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+
+.site-nav {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.site-nav .brand {
+  margin-right: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--text);
+}
+.site-nav .brand img { width: 28px; height: 28px; border-radius: 7px; }
+.site-nav a { text-decoration: none; font-size: 15px; }
+
+.hero {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 64px 20px 44px;
+  text-align: center;
+}
+.hero-icon {
+  width: 112px;
+  height: 112px;
+  border-radius: 25px;
+  margin: 0 auto 20px;
+  box-shadow: 0 18px 40px rgba(15, 25, 45, 0.18);
+}
+.hero h1 { font-size: clamp(36px, 6vw, 56px); margin: 0 0 12px; }
+.tagline { font-size: 20px; color: var(--muted); margin: 0 auto 28px; max-width: 580px; }
+
+.button {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 32px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.button:hover { background: var(--accent-strong); }
+.button-detail { font-size: 13px; font-weight: 500; opacity: 0.88; }
+.meta { color: var(--muted); font-size: 14px; margin-top: 14px; }
+
+main { max-width: 960px; margin: 0 auto; padding: 12px 20px 64px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+.card h3 { margin: 0 0 8px; font-size: 20px; }
+.card p { margin: 0; color: var(--muted); }
+
+.prose { max-width: 720px; margin: 0 auto; padding: 36px 20px 64px; }
+.prose h1 { font-size: clamp(32px, 5vw, 44px); margin: 0 0 8px; }
+.prose .lead { color: var(--muted); font-size: 18px; margin-bottom: 28px; }
+.prose h2 { margin-top: 32px; font-size: 24px; }
+.prose ul { padding-left: 20px; }
+.prose li { margin-bottom: 8px; }
+
+footer {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 20px 44px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+footer nav { display: flex; justify-content: center; gap: 18px; margin-bottom: 10px; }
+footer nav a { text-decoration: none; }
